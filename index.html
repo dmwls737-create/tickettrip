@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no, email=no, address=no">
+    <meta name="keywords" content="tickettript, ticket, 티켓, 티켓트립, 트립">
+    <meta name="description" content="예매 및 예매 내역 확인 / 티켓으로 떠나는 이야기 여행.">
+    <meta http-equiv="publisher" content="front-end-develop">
+    <meta http-equiv="Copyright" content="front-end-develop">
+    <title>티켓트립</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="./css/style.css">
+<body>
+    <header>
+        <div class="innerbox">
+            <h1><a href="#">티켓트립</a></h1>
+            <nav class="tnb">
+                <ul>
+                    <li><a href="#" class="search_btn">검색</a></li>
+                    <li><a href="#">로그인</a></li>
+                    <li>
+                        <a href="#">언어 변경</a>
+                        <div class="sub_lang">
+                            <ul>
+                                <li><a href="#">Ko</a></li>
+                                <li><a href="#">En</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+            <div class="desktop nav_bottom">
+                <nav class="gnb">
+                    <ul>
+                        <li><a href="#">전체</a></li>
+                        <li><a href="#">연극</a></li>
+                        <li><a href="#">뮤지컬</a></li>
+                        <li><a href="#">지역별</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <hr>
+    <section id="search_area">
+        <h2>검색하기</h2>
+        <form action="#" method="get" id="search_form">
+            <input type="search" name="search" id="search" placeholder="원하는 공연 이름을 검색하세요">
+            <button type="submit">보내기</button>
+        </form>
+        <button type="button" class="close">닫기</button>
+        <div class="recommendWord">
+            <h3>추천 검색어</h3>
+            <ul>
+                <li><a href="#">연극</a></li>
+                <li><a href="#">뮤지컬</a></li>
+                <li><a href="#">대학로</a></li>
+                <li><a href="#">서울</a></li>
+                <li><a href="#">인천</a></li>
+            </ul>
+        </div>
+        <div class="search_recommend">
+            <h3>이런 공연은 어때요?</h3>
+            <ul>
+                <li>
+                    <a href="#" class="search_link">
+                        <img src="./images/FanLetter_1.gif" alt="뮤지컬 팬레터">
+                        <div class="info">
+                            <p class="title">뮤지컬 &#60;팬레터&#62; 10주년 기념 앵콜 공연</p>
+                            <p class="theater">홍익대 대학로 아트센터 대극장</p>
+                            <p class="period">2026.03.17 ~ 06.07</p>
+                        </div>
+                    </a>   
+                </li>
+                <li>
+                    <a href="#" class="search_link">
+                        <img src="./images/ART_1.gif" alt="연극 아트">
+                        <div class="info">
+                            <p class="title">연극 &#60;아트&#62;</p>
+                            <p class="theater">예스24스테이지 1관</p>
+                            <p class="period">2026.03.31 ~ 06.14</p>
+                        </div>
+                    </a>   
+                </li>
+                <li>
+                    <a href="#" class="search_link">
+                        <img src="./images/HONG_RYEON_1.gif" alt="뮤지컬 홍련">
+                        <div class="info">
+                            <p class="title">뮤지컬 &#60;홍련&#62;</p>
+                            <p class="theater">충무아트센터 중극장 블랙</p>
+                            <p class="period">2026.02.28 ~ 05.17</p>
+                        </div>
+                    </a>   
+                </li>
+                <li>
+                    <a href="#" class="search_link">
+                        <img src="./images/BEASTIE_1.jpg" alt="뮤지컬 비스티">
+                        <div class="info">
+                            <p class="title">뮤지컬 &#60;비스티&#62;</p>
+                            <p class="theater">링크아트센터 벅스홀</p>
+                            <p class="period">2026.03.11 ~ 06.07</p>
+                        </div>
+                    </a>   
+                </li>
+                <li>
+                    <a href="#" class="search_link ">
+                        <img src="./images/DeathNote_1.gif" alt="뮤지컬 데스노트">
+                        <div class="info">
+                            <p class="title">뮤지컬 &#60;데스노트&#60;</p>
+                            <p class="theater">디큐브 링크아트센터</p>
+                            <p class="period">2025.10.14 ~ 05.25</p>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="search_link">
+                        <img src="./images/BILLY_ELLIOT_1.gif" alt="뮤지컬 빌리 엘리어트">
+                        <div class="info">
+                            <p class="title">뮤지컬 &#60;빌리 엘리어트&#62;</p>
+                            <p class="theater">블루스퀘어 우리은행홀</p>
+                            <p class="period">2026.04.12 ~ 07.26</p>
+                        </div>
+                    </a>   
+                </li>
+            </ul>
+        </div>
+    </section>
+    <hr>
+    <main id="main_container">
+        <section class="main_visaul">
+            <div class="slide_container mySwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <a href="#">
+                            <img src="./images/BILLY_ELLIOT_2.gif" alt="뮤지컬 빌리엘리어트" class="desktop">
+                            <img src="./images/BILLY_ELLIOT_3.gif" alt="뮤지컬 빌리엘리어트" class="mobile">
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="#">
+                            <img src="./images/Sleep_No_More_2.gif" alt="슬립노모어 서울" class="desktop">
+                            <img src="./images/Sleep_No_More_3.gif" alt="슬립노모어 서울" class="mobile">
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="#">
+                            <img src="./images/DeathNote_2.gif" alt="뮤지컬 데스노트" class="desktop">
+                            <img src="./images/DeathNote_3.gif" alt="뮤지컬 데스노트" class="mobile">
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="#">
+                            <img src="./images/ROMEO_JULIETTE_2.gif" alt="뮤지컬 로미오와 줄리엣" class="desktop">
+                            <img src="./images/ROMEO_JULIETTE_3.gif" alt="뮤지컬 로미오와 줄리엣" class="mobile">
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="#">
+                            <img src="./images/Secretly_Greatly_2.gif" alt="뮤지컬 은밀하게 위대하게" class="desktop">
+                            <img src="./images/Secretly_Greatly_3.gif" alt="뮤지컬 은밀하게 위대하게" class="mobile">
+                        </a>
+                    </div>
+                    <div class="swiper-slide">
+                        <a href="#">
+                            <img src="./images/SwingDays_2.gif" alt="뮤지컬 스윙데이즈" class="desktop">
+                            <img src="./images/SwingDays_3.gif" alt="뮤지컬 스윙데이즈" class="mobile">
+                        </a>
+                    </div>
+                </div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </section>
+        <section class="direct_btn">
+            <div class="direct_btns mobile">
+                <ul>
+                    <li>
+                        <a href="#">
+                            <p class="ALL">ALL</p>
+                            <p class="menu">전체</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="./images/SVG/Theater.svg" alt="연극">
+                            <p class="menu">연극</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="./images/SVG/Musical.svg" alt="뮤지컬">
+                            <p class="menu">뮤지컬</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="./images/SVG/region.svg" alt="지역별">
+                            <p class="menu">지역별</p>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+        <section class="discount">
+            <div class="mainTitle">
+                <h2>할인 특가</h2>
+                <div class="all mobile">
+                    <a href="#">전체보기 &#62;</a>
+                </div>
+            </div>
+            <div class="swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="wrap">
+                            <a href="#" class="white">
+                                <p class="title">뮤지컬 &#60;은밀하게 위대하게:THE LAST&#62; -10주년 기념 공연</p>
+                                <p class="theater desktop">NOL 씨어터 대학로 우리카드홀</p>
+                                <div class="sale">
+                                    <strong>40&#37;</strong>
+                                    <p class="price">36,000원</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="wrap">
+                            <a href="#" class="white">
+                                <p class="title">연극 &#60;지킬앤하이드&#62;</p>
+                                <p class="theater desktop">링크더스페이스 2관</p>
+                                <div class="sale">
+                                    <strong>30&#37;</strong>
+                                    <p class="price">46,200원</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="wrap">
+                            <a href="#" class="white">
+                                <p class="title">뮤직드라마 &#60;불편한 편의점2&#62;</p>
+                                <p class="theater desktop">후암씨어터</p>
+                                <div class="sale">
+                                    <strong>40&#37;</strong>
+                                    <p class="price">39,600원</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="wrap">
+                            <a href="#" class="white">
+                                <p class="title">뮤지컬 &#60;팬레터&#62; 10주년 기념 앵콜 공연</p>
+                                <p class="theater desktop">홍익대 대학로 아트센터 대극장</p>
+                                <div class="sale">
+                                    <strong>10&#37;</strong>
+                                    <p class="price">59,400원</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="wrap">
+                            <a href="#" class="white">
+                                <p class="title">뮤지컬 &#60;홍련&#62;</p>
+                                <p class="theater desktop">충무아트센터 중극장 블랙</p>
+                                <div class="sale">
+                                    <strong>30&#37;</strong>
+                                    <p class="price">45,500원</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="wrap">
+                            <a href="#" class="white">
+                                <p class="title">뮤지컬 &#60;빨래&#62;</p>
+                                <p class="theater desktop">NOL 유니플렉스 2관</p>
+                                <div class="sale">
+                                    <strong>30&#37;</strong>
+                                    <p class="price">38,500원</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="wrap">
+                            <a href="#" class="white">
+                                <p class="title">연극 &#60;라이어&#62;</p>
+                                <p class="theater desktop">상명아트홀 1관</p>
+                                <div class="sale">
+                                    <strong>60&#37;</strong>
+                                    <p class="price">18,000원</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="wrap">
+                            <a href="#" class="white">
+                                <p class="title">연극 &#60;2호선세입자&#62; &#58;지하철 생존 코미디</p>
+                                <p class="theater desktop">대학로 바탕골 소극장</p>
+                                <div class="sale">
+                                    <strong>74&#37;</strong>
+                                    <p class="price">13,000원</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="more desktop">
+                <a href="#">전체보기</a>
+            </div>
+        </section>
+        <section class="ranking">
+            <div class="mainTitle">
+                <h2>순위 목록</h2>
+                <div class="all mobile">
+                    <a href="#">전체보기 &#62;</a>
+                </div>
+            </div>
+            <div class="swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="wrap">
+                            <a href="#" class="white">
+                                <p class="title">뮤지컬 &#60;홍련&#62;</p>
+                                <p class="theater">충무아트센터 중극장 블랙</p>
+                                <p class="period">2026.02.28 ~ .05.17</p>
+                                <p class="rank">1</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="wrap">
+                            <a href="#" class="white">
+                                <p class="title">뮤지컬 &#60;비스티&#62;</p>
+                                <p class="theater">링크아트센터 벅스홀</p>
+                                <p class="period">2026.03.11 ~ 06.07</p>
+                                <p class="rank">2</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="wrap">
+                            <a href="#" class="white">
+                                <p class="title">뮤지컬 &#60;팬레터&#62; 10주년 기념 앵콜 공연</p>
+                                <p class="theater">홍익대 대학로 아트센터 대극장</p>
+                                <p class="period">2026.03.17 ~ 06.07</p>
+                                <p class="rank">3</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="wrap">
+                            <a href="#" class="white">
+                                <p class="title">뮤지컬 데스노트(The Musical Death Note)</p>
+                                <p class="theater">디큐브 링크아트센터</p>
+                                <p class="period">2025.10.14 ~ 05.25</p>
+                                <p class="rank">4</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="wrap">
+                            <a href="#" class="white">
+                                <p class="title">뮤지컬 &#60;로미오와 줄리엣&#62;</p>
+                                <p class="theater">한전아트센터</p>
+                                <p class="period">2026.03.24 ~ 05.31</p>
+                                <p class="rank">5</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="wrap">
+                            <a href="#" class="white">
+                                <p class="title">뮤지컬 &#60;빌리 엘리어트&#62;</p>
+                                <p class="theater">블루스퀘어 우리은행홀</p>
+                                <p class="period">2026.04.12 ~ 07.26</p>
+                                <p class="rank">6</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="wrap">
+                            <a href="#" class="white">
+                                <p class="title">연극 &#60;지킬앤하이드&#62;</p>
+                                <p class="theater">링크더스페이스 2관</p>
+                                <p class="period">2026.03.16 ~ 06.07</p>
+                                <p class="rank">7</p>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="wrap">
+                            <a href="#" class="white">
+                                <p class="title">뮤지컬 &#60;그날들&#62;</p>
+                                <p class="theater">디큐브 링크아트센터</p>
+                                <p class="period">2026.06.09 ~ 08.23</p>
+                                <p class="rank">8</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="more desktop">
+                <a href="#">전체보기</a>
+            </div>
+        </section>
+        <section class="open">
+            <div class="innerbox">
+                <div class="mainTitle">
+                    <h2>티켓 오픈</h2>
+                    <div class="all mobile">
+                        <a href="#">전체보기 &#62;</a>
+                    </div>
+                </div>
+                <div class="open_flex">
+                    <a href="#" class="ticketOpenBox">
+                        <img src="./images/FanLetter_1.gif" alt="뮤지컬 팬레터">
+                        <div class="info">
+                            <p class="title">뮤지컬 &#60;팬레터&#62;<br>10주년 기념 앵콜 공연</p>
+                            <p class="theater desktop">홍익대 대학로 아트센터 대극장</p>
+                            <div class="time">
+                                <p class="ticket_info">마지막 티켓 오픈</p>
+                                <p class="open_time">04.14(화) 14:00</p>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="#" class="ticketOpenBox">
+                        <img src="./images/DeathNote_1.gif" alt="뮤지컬 데스노트 대전">
+                        <div class="info">
+                            <p class="title">뮤지컬 데스노트 (The Musical Death Note) - 대전</p>
+                            <p class="theater desktop">대전예술의전당 아트홀</p>
+                            <div class="time">
+                                <p class="ticket_info">일반 예매</p>
+                                <p class="open_time">04.14(화) 14:00</p>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="#" class="ticketOpenBox">
+                        <img src="./images/Korea_time_1.gif" alt="연극 국어의 시간">
+                        <div class="info">
+                            <p class="title">연극 &#60;국어의시간&#62;</p>
+                            <p class="theater desktop">CKL스테이지</p>
+                            <div class="time">
+                                <p class="ticket_info">일반 예매</p>
+                                <p class="open_time">04.14(화) 14:00</p>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="#" class="ticketOpenBox">
+                        <img src="./images/ROMEO_JULIETTE_1.gif" alt="뮤지컬 로미오와줄리엣">
+                        <div class="info">
+                            <p class="title">뮤지컬 &#60;로미오와 줄리엣&#62;</p>
+                            <p class="theater">한센아트센터</p>
+                            <div class="time">
+                                <p class="ticket_info">일반 예매</p>
+                                <p class="open_time">04.14(화) 14:00</p>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="#" class="ticketOpenBox">
+                        <img src="./images/RAIER_1.gif" alt="국민연극 라이어">
+                        <div class="info">
+                            <p class="title">국민연극 &#60;라이어&#62;</p>
+                            <p class="theater">상명아트홀 1관</p>
+                            <div class="time">
+                                <p class="ticket_info">일반 예매</p>
+                                <p class="open_time">04.15(수) 11:00</p>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="#" class="ticketOpenBox">
+                        <img src="./images/ART_1.gif" alt="연극 아트">
+                        <div class="info">
+                            <p class="title">뮤지컬 &#60;아트&#62;</p>
+                            <p class="theater">예스24스테이지 1관</p>
+                            <div class="time">
+                                <p class="ticket_info">3차 티켓 오픈</p>
+                                <p class="open_time">04.16(목) 14:00</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="more desktop">
+                    <a href="#">전체보기</a>
+                </div>
+            </div>
+        </section>
+        <section class="recommend desktop">
+            <div class="innerbox">
+                <div class="recommendTitle">
+                    <h2>추천 공연</h2>
+                    <div class="all mobile">
+                        <a href="#">전체보기 &#62;</a>
+                    </div>
+                </div>
+                <ul>
+                    <li>
+                        <a href="#" class="recommend_link">
+                            <div class="recommend_play">
+                                <p class="region">서울</p>
+                                <p class="title">뮤지컬 &#60;비스티&#62;</p>
+                                <p class="theater">링크아트센터 벅스홀</p>
+                                <p class="period">2026.03.11 ~ 2026.06.07</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="recommend_link">
+                            <div class="recommend_play">
+                                <p class="region">서울</p>
+                                <p class="title">국민연극 &#60;라이어&#62;</p>
+                                <p class="theater">상명아트홀 1관</p>
+                                <p class="period">2025.01.10 ~ 오픈런</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="recommend_link">
+                            <div class="recommend_play">
+                                <p class="region">서울</p>
+                                <p class="title">뮤지컬 &#60;지킬앤하이드&#62;</p>
+                                <p class="theater">링크더스페이스 2관</p>
+                                <p class="period">2026.03.16 ~ 2026.06.07</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="recommend_link">
+                            <div class="recommend_play">
+                                <p class="region">서울</p>
+                                <p class="title">연극 &#60;국어의시간&#62;</p>
+                                <p class="theater">CKL스테이지</p>
+                                <p class="period">2026.05.15 ~2026.05.24</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="recommend_link">
+                            <div class="recommend_play">
+                                <p class="region">서울</p>
+                                <p class="title">뮤지컬 &#60;데스노트&#62;</p>
+                                <p class="theater">디큐브 링크아트센터</p>
+                                <p class="period">2025.10.14 ~2026.05.25</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="recommend_link">
+                            <div class="recommend_play">
+                                <p class="region">서울</p>
+                                <p class="title">뮤지컬 &#60;은밀하게 위대하게..</p>
+                                <p class="theater">링크아트센터 벅스홀</p>
+                                <p class="period">2026.03.11 ~ 2026.06.07</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="recommend_link">
+                            <div class="recommend_play">
+                                <p class="region">서울</p>
+                                <p class="title">뮤지컬 &#60;홍련&#62;</p>
+                                <p class="theater">충무아트센터 중극장 블랙</p>
+                                <p class="period">2026.02.28 ~ 2026.05.17</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="recommend_link">
+                            <div class="recommend_play">
+                                <p class="region">서울</p>
+                                <p class="title">뮤지컬 &#60;로미오와 줄리엣&#62;</p>
+                                <p class="theater">한전아트센터</p>
+                                <p class="period">2026.03.24 ~ 2026.05.31</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="recommend_link">
+                            <div class="recommend_play">
+                                <p class="region">서울</p>
+                                <p class="title">뮤지컬 &#60;빌리 엘리어트&#62;</p>
+                                <p class="theater">블루스퀘어 우리은행홀</p>
+                                <p class="period">2026.04.12 ~2026.07.26</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="recommend_link">
+                            <div class="recommend_play">
+                                <p class="region">서울</p>
+                                <p class="title">뮤지컬 &#60;스윙 데이즈_암호명..</p>
+                                <p class="theater">충무아트센터 대극장</p>
+                                <p class="period">2026.04.16 ~ 2026.07.05</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="recommend_link">
+                            <div class="recommend_play">
+                                <p class="region">서울</p>
+                                <p class="title">뮤지컬 &#60;팬레터&#62; 10주년 기...</p>
+                                <p class="theater">홍익대 대학로 아트센터 대극장</p>
+                                <p class="period">2026.03.17 ~2026.06.07</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="recommend_link">
+                            <div class="recommend_play">
+                                <p class="region">서울</p>
+                                <p class="title">뮤지컬 &#60;그날들&#62;</p>
+                                <p class="theater">디큐브 링크아트센터</p>
+                                <p class="period">2026.06.09 ~2026.08.23</p>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="footer_top">
+            <ul>
+                <li><a href="#">회사 소개</a></li>
+                <li><a href="#">개인정보 처리 방침</a></li>
+                <li><a href="#">청소년 보호 정책</a></li>
+            </ul>
+            <ul>
+                <li><a href="#">이용약관</a></li>
+                <li><a href="#">고객센터</a></li>
+                <li><a href="#">티켓판매안내</a></li>
+                <li><a href="#">광고안내</a></li>
+            </ul>
+        </div>
+        <div class="footer_bottom">
+            <div class="footer_info desktop">
+                <strong>티켓트립 주식회사</strong>
+                <address>
+                    <dl>
+                        <dt>주소 :</dt><dd> 서울특별시 종로구 무명대로 264번길, 트립빌딩</dd>
+                        <dt>대표자 :</dt><dd> 홍길동</dd>
+                        <dt>사업자등록번호 :</dt><dd> 524-55-50000</dd>
+                        <dt>E-mail :</dt><dd> tickettrip@gmail.com </dd>
+                    </dl>
+                </address>
+            </div>
+            <img src="./images/SVG/logo_bottom.svg" alt="티켓트립">
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="./script/script.js"></script>
+</body>
+</html>
